@@ -32,4 +32,4 @@ sha256sum app-release.apk
 
 ---
 
-<sub>Downloads only — no source code. For lawful use only.</sub>
+<sub>Downloads only — no source code. For Educational purpose use only.</sub>
