@@ -21,14 +21,21 @@
     }
     h1 { margin: 0 0 8px; font-size: 2.2rem; letter-spacing: -0.03em; }
     h1 span { color: var(--accent); }
-    p { margin: 0 0 24px; color: var(--muted); }
+    p { margin: 0 0 22px; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    a {
+    a, button {
       padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: .94rem;
       text-decoration: none; border: 1px solid var(--border); color: var(--text);
+      background: transparent; cursor: pointer; font-family: inherit;
     }
     a.primary { background: var(--accent); color: #06121b; border-color: transparent; }
-    footer { margin-top: 24px; font-size: .8rem; color: var(--muted); }
+    .redirect-note {
+      margin-top: 20px; font-size: .86rem; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .redirect-note button { padding: 4px 10px; font-size: .78rem; border-radius: 8px; }
+    footer { margin-top: 20px; font-size: .8rem; color: var(--muted); }
+    footer a { border: none; padding: 0; font-weight: 500; font-size: .8rem; color: var(--muted); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -37,9 +44,42 @@
     <p>Virtual camera for rooted Android devices.</p>
     <div class="actions">
       <a class="primary" href="https://github.com/neovial/virtualC/releases/latest">Download APK</a>
+      <a href="https://t.me/gvcamapp">Open Channel</a>
       <a href="https://github.com/neovial/virtualC/issues">Support</a>
     </div>
-    <footer>Android 9+ · Root + Vector/LSPosed required · <a href="./privacy.html" style="border:none;padding:0;font-weight:500;font-size:.8rem;color:var(--muted);text-decoration:underline;">Privacy Policy</a></footer>
+    <div class="redirect-note" id="redirectBox">
+      <span>Opening channel in <strong id="count">5</strong>s…</span>
+      <button type="button" id="cancelBtn">Cancel</button>
+    </div>
+    <footer>Android 9+ · Root + Vector/LSPosed required · <a href="./privacy.html">Privacy Policy</a></footer>
   </main>
+
+  <script>
+    (function () {
+      var target = "https://t.me/gvcamapp";
+      var seconds = 5;
+      var countEl = document.getElementById("count");
+      var boxEl = document.getElementById("redirectBox");
+      var cancelBtn = document.getElementById("cancelBtn");
+      var cancelled = false;
+
+      var timer = setInterval(function () {
+        if (cancelled) return;
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          window.location.href = target;
+        } else {
+          countEl.textContent = String(seconds);
+        }
+      }, 1000);
+
+      cancelBtn.addEventListener("click", function () {
+        cancelled = true;
+        clearInterval(timer);
+        boxEl.textContent = "Auto-open cancelled.";
+      });
+    })();
+  </script>
 </body>
 </html>
